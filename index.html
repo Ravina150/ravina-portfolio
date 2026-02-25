@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravina | FYIT Project Submission</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+:root { --cyan: #00ffff; --bg-dark: #0a0a0a; --card: rgba(20,20,20,0.95); }
+
+body {
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: var(--bg-dark) no-repeat center center fixed;
+  background-size:cover;
+  color:white;
+  text-align:center;
+  transition: background-image 0.8s ease;
+}
+
+/* NAVIGATION */
+nav {
+  background: rgba(0,0,0,0.9);
+  padding:15px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:2px solid var(--cyan);
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+nav a {
+  color:var(--cyan);
+  text-decoration:none;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:12px;
+  text-transform:uppercase;
+}
+nav a:hover { color:white; text-shadow:0 0 10px var(--cyan); }
+
+.login-btn {
+  background:var(--cyan);
+  color:black;
+  padding:6px 18px;
+  border-radius:20px;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section { display:none; padding:60px 20px; min-height:80vh; }
+section.active { display:block; animation:fadeIn 0.6s; }
+
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+.container { max-width:850px; margin:auto; text-align:left; }
+.card {
+  background:var(--card);
+  padding:25px;
+  border-radius:12px;
+  border:1px solid #333;
+  margin-bottom:20px;
+}
+
+/* PROFILE */
+.profile-wrapper {
+  position:relative;
+  display:inline-block;
+  animation:profileFade 1.2s ease-in-out;
+}
+
+@keyframes profileFade {
+  from {opacity:0; transform:translateY(-20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.profile-img {
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  border:3px solid var(--cyan);
+  object-fit: cover;        
+  object-position: center 30%; 
+  box-shadow:0 0 25px rgba(0,255,255,0.4);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-img:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 40px rgba(0,255,255,0.8);
+}
+
+.profile-badge {
+  position:absolute;
+  bottom:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--cyan);
+  color:black;
+  font-size:11px;
+  padding:4px 14px;
+  border-radius:20px;
+  font-weight:bold;
+}
+
+/* Typing Effect */
+.typing {
+  font-size:1.2rem;
+  border-right:2px solid var(--cyan);
+  white-space:nowrap;
+  overflow:hidden;
+  width:0;
+  margin:auto;
+  animation:typing 3s steps(30,end) forwards, blink 0.8s infinite;
+}
+
+@keyframes typing {
+  from { width:0; }
+  to { width:100%; }
+}
+@keyframes blink {
+  50% { border-color:transparent; }
+}
+
+/* SOCIAL */
+.social-icons a {
+  color:white;
+  font-size:28px;
+  margin:0 15px;
+  text-decoration:none;
+  transition:0.3s;
+}
+.fa-instagram:hover { color:#E1306C; }
+.fa-youtube:hover { color:#FF0000; }
+
+/* MODAL */
+.modal {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.9);
+  z-index:2000;
+}
+.modal-content {
+  background:#111;
+  margin:10% auto;
+  padding:40px;
+  width:300px;
+  border-radius:15px;
+  border:2px solid var(--cyan);
+}
+.modal-content input {
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  background:#222;
+  border:1px solid #444;
+  color:white;
+}
+
+footer {
+  background:#000;
+  padding:20px;
+  border-top:1px solid #333;
+  color:#777;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body onload="loadJSONData()">
+
+<nav>
+<a onclick="showSection('home')">Home</a>
+<a onclick="showSection('about')">About</a>
+<a onclick="showSection('readme')">README</a>
+<a onclick="showSection('documentation')">Documentation</a>
+<a onclick="showSection('skills')">Skills</a>
+<a onclick="showSection('projects')">Projects</a>
+<a onclick="showSection('contact')">Contact</a>
+<button class="login-btn" onclick="toggleModal(true)">LOGIN</button>
+</nav>
+
+<div id="loginModal" class="modal">
+<div class="modal-content">
+<h3>Student Login</h3>
+<input type="text" placeholder="Roll Number">
+<input type="password" placeholder="Password">
+<button class="login-btn" style="width:100%" onclick="toggleModal(false)">Sign In</button>
+</div>
+</div>
+
+<section id="home" class="active">
+<div style="margin-top:50px;">
+<div class="profile-wrapper">
+  <img src="https://thumbs.dreamstime.com/b/anime-girl-studying-kitten-friend-feeling-bored-unmotivated-style-looks-her-desk-library-ideal-student-life-374995843.jpg"
+       alt="Anime Girl Studying"
+       class="profile-img">
+  <div class="profile-badge">FYIT Student</div>
+</div>
+<h1 id="json-name"></h1>
+<p id="json-tagline" class="typing"></p>
+<div class="social-icons" style="margin-top:30px;">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+</div>
+</div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <div class="card">
+      <p id="json-about-text" style="line-height:1.8; font-size:1.1rem;"></p>
+    </div>
+  </div>
+</section>
+
+<section id="readme"><div class="container"><h2>Project README</h2><div class="card" id="json-readme"></div></div></section>
+<section id="documentation"><div class="container"><h2>Project Documentation</h2><div id="json-doc"></div></div></section>
+<section id="skills"><div class="container"><h2>Technical Skills</h2><div class="card" id="json-skills"></div></div></section>
+<section id="projects"><div class="container"><h2>My Projects</h2><div id="json-projects"></div></div></section>
+<section id="contact"><div class="container"><h2>Contact</h2><div class="card" style="text-align:center;"><p>Email: <span id="json-email" style="color:var(--cyan)"></span></p></div></div></section>
+
+<footer>
+© 2026 Ravina Portfolio | FYIT Web Designing Project | Hosted on GitHub Pages
+</footer>
+
+<script>
+const projectData = {
+profile:{
+name:"Ravina's Professional Portfolio",
+tagline:"BSc IT Student • Web Developer • FYIT 2026",
+email:"ravina@gmail.com",
+about: "Hello! I am Ravina, a first-year BSc IT student driven by a passion for technology and design. I enjoy solving complex problems through code and building responsive web applications. My journey in FYIT is focused on mastering modern web standards and software engineering principles."
+},
+readme:{
+subject:"Web Designing Project Submission & GitHub Hosting",
+status:"Complete & Hosted",
+description:"This project is a Single Page Application (SPA) designed to meet FYIT standards."
+},
+documentation:[
+{title:"1. Introduction", content:"A digital portfolio showcasing academic and technical growth."},
+{title:"2. Tools Used", content:"HTML5, CSS3, JavaScript, JSON, GitHub Pages."},
+{title:"3. Structure", content:"Single-page dynamic architecture using JavaScript."}
+],
+skills:["HTML5","CSS3","JavaScript","JSON","Java","C++","SQL","Git"],
+projects:[
+{name:"Online Banking System",info:"Secure Java application."},
+{name:"Dynamic Portfolio",info:"JSON-powered responsive site."},
+{name:"Student Database",info:"SQL-based system."}
+],
+backgrounds:{
+home:"https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+about:"https://images.unsplash.com/photo-1497215728101-856f4ea42174",
+readme:"https://images.unsplash.com/photo-1517694712202-14dd9538aa97",
+documentation:"https://images.unsplash.com/photo-1450101499163-c8848c66ca85",
+skills:"https://images.unsplash.com/photo-1518770660439-4636190af475",
+projects:"https://images.unsplash.com/photo-1526378722484-cc5c0c3d3a9b",
+contact:"https://images.unsplash.com/photo-1522199710521-72d69614c702"
+}
+};
+
+function loadJSONData(){
+document.getElementById("json-name").innerText=projectData.profile.name;
+document.getElementById("json-tagline").innerText=projectData.profile.tagline;
+document.getElementById("json-email").innerText=projectData.profile.email;
+document.getElementById("json-about-text").innerText=projectData.profile.about;
+
+document.getElementById("json-readme").innerHTML=
+`<h3>${projectData.readme.subject}</h3>
+<p>${projectData.readme.description}</p>
+<p><b>Status:</b> ${projectData.readme.status}</p>`;
+
+projectData.documentation.forEach(item=>{
+document.getElementById("json-doc").innerHTML+=
+`<div class="card"><h3>${item.title}</h3><p>${item.content}</p></div>`;
+});
+
+projectData.skills.forEach(skill=>{
+document.getElementById("json-skills").innerHTML+=
+`<div style="margin-bottom:15px;">
+<p>${skill}</p>
+<div style="background:#222;border-radius:10px;">
+<div style="height:8px;width:${Math.floor(Math.random()*30+70)}%;background:var(--cyan);"></div>
+</div></div>`;
+});
+
+projectData.projects.forEach(p=>{
+document.getElementById("json-projects").innerHTML+=
+`<div class="card"><h3>${p.name}</h3><p>${p.info}</p></div>`;
+});
+
+document.body.style.backgroundImage=`url(${projectData.backgrounds.home})`;
+}
+
+function showSection(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.body.style.backgroundImage=`url(${projectData.backgrounds[id]})`;
+}
+
+function toggleModal(show){
+document.getElementById("loginModal").style.display=show?"block":"none";
+}
+
+// KEYBOARD NAVIGATION
+document.addEventListener("keydown", (e) => {
+  const map = { h:'home', a:'about', r:'readme', d:'documentation', s:'skills', p:'projects', c:'contact' };
+  const key = e.key.toLowerCase();
+  if(map[key]) showSection(map[key]);
+});
+</script>
+
+</body>
+</html>
